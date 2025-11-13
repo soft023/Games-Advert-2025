@@ -15,7 +15,7 @@ function App() {
           <Text>Aside Area</Text>
         </GridItem>
       </Show>
-      <GridItem area="main" bg="red.300">
+      <GridItem area="main">
         <GamesList></GamesList>
       </GridItem>
     </Grid>
