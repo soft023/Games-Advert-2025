@@ -3,6 +3,7 @@ export interface Gamex {
   name: string;
   background_image : string;
   parent_platforms: {platform : PlatformFmt}[];
+  metacritic: number;
 }
 export interface GameProps {
   count: number;

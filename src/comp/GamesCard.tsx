@@ -1,7 +1,8 @@
-import { Card, CardBody, Heading, Image, Text } from "@chakra-ui/react";
+import { Card, CardBody, Heading, HStack, Image, Text } from "@chakra-ui/react";
 import React from "react";
 import { Gamex } from "../types/Games";
 import Platforms from "./Platforms";
+import MetaCritics from "./MetaCritics";
 
 interface Props {
   eachGame: Gamex;
@@ -13,9 +14,12 @@ const GamesCard = ({ eachGame }: Props) => {
       <Image src={eachGame.background_image} />
       <CardBody>
         <Heading size="lg">{eachGame.name}</Heading>
-        <Platforms
-          plat={eachGame.parent_platforms.map(({ platform }) => platform)}
-        />
+        <HStack justifyContent="space-between">
+          <Platforms
+            plat={eachGame.parent_platforms.map(({ platform }) => platform)}
+          />
+          <MetaCritics score={eachGame.metacritic} />
+        </HStack>
       </CardBody>
     </Card>
   );
