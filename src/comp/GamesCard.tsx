@@ -3,6 +3,7 @@ import React from "react";
 import { Gamex } from "../types/Games";
 import Platforms from "./Platforms";
 import MetaCritics from "./MetaCritics";
+import { imageCropper } from "../utilities/helper";
 
 interface Props {
   eachGame: Gamex;
@@ -11,7 +12,7 @@ interface Props {
 const GamesCard = ({ eachGame }: Props) => {
   return (
     <Card borderRadius={10} overflow="hidden  ">
-      <Image src={eachGame.background_image} />
+      <Image src={imageCropper(eachGame.background_image)} />
       <CardBody>
         <Heading size="lg">{eachGame.name}</Heading>
         <HStack justifyContent="space-between">

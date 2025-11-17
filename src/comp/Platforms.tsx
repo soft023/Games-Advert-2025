@@ -34,8 +34,8 @@ const Platforms = ({ plat }: Props) => {
   };
   return (
     <HStack marginY={1}>
-      {plat.map((platform) => (
-        <Icon as={iconMap[platform.slug]} color="gray.500" />
+      {plat.map((platform, index) => (
+        <Icon key={index} as={iconMap[platform.slug]} color="gray.500" />
       ))}
     </HStack>
   );
