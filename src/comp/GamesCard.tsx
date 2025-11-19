@@ -1,5 +1,4 @@
-import { Card, CardBody, Heading, HStack, Image, Text } from "@chakra-ui/react";
-import React from "react";
+import { Card, CardBody, Heading, HStack, Image } from "@chakra-ui/react";
 import { Gamex } from "../types/Games";
 import Platforms from "./Platforms";
 import MetaCritics from "./MetaCritics";

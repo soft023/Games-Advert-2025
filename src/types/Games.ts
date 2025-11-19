@@ -15,4 +15,13 @@ export interface PlatformFmt{
   name : string;
 }
 
+export interface GenreProps {
+  count: number;
+  results: Genrex[];
+}
 
+export interface Genrex{
+  id: number;
+  name: string;
+  image_background : string;
+}
