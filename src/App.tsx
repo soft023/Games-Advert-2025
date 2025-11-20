@@ -1,4 +1,4 @@
-import { Grid, GridItem, Show, Text } from "@chakra-ui/react";
+import { Grid, GridItem, Show, Spinner, Text } from "@chakra-ui/react";
 import NavBar from "./comp/NavBar";
 import GamesList from "./comp/GamesList";
 import GenreList from "./comp/GenreList";
@@ -16,7 +16,7 @@ function App() {
         <NavBar></NavBar>
       </GridItem>
       <Show above="lg">
-        <GridItem area="aside">
+        <GridItem area="aside" padding="15px">
           <GenreList></GenreList>
         </GridItem>
       </Show>

@@ -8,14 +8,14 @@ interface Props {
 
 const GenreCard = ({ eachGenre }: Props) => {
   return (
-    <ListItem>
+    <ListItem paddingY={2}>
       <HStack>
         <Image
           src={imageCropper(eachGenre.image_background)}
-          borderRadius={8}
-          boxSize="20px"
+          borderRadius={7}
+          boxSize="35px"
         />
-        <Text>{eachGenre.name}</Text>
+        <Text fontSize="md">{eachGenre.name}</Text>
       </HStack>
     </ListItem>
   );

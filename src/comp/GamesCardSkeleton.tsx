@@ -5,7 +5,7 @@ const GamesCardSkeleton = () => {
   return (
     <>
       <Card>
-        <Skeleton height="400px" />
+        <Skeleton height="200px" />
         <CardBody>
           <SkeletonText />
         </CardBody>
