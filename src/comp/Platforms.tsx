@@ -17,9 +17,9 @@ interface Props {
   plat: PlatformFmt[];
 }
 
-let platformIcon = {
-  playstation: "fa",
-};
+// let platformIcon = {
+//   playstation: "fa",
+// };
 const Platforms = ({ plat }: Props) => {
   const iconMap: { [key: string]: IconType } = {
     playstation: FaPlaystation,

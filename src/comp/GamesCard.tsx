@@ -13,7 +13,7 @@ const GamesCard = ({ eachGame }: Props) => {
     <Card>
       <Image src={imageCropper(eachGame.background_image)} />
       <CardBody>
-        <Heading size="lg">{eachGame.name}</Heading>
+        <Heading size="md">{eachGame.name}</Heading>
         <HStack justifyContent="space-between">
           <Platforms
             plat={eachGame.parent_platforms.map(({ platform }) => platform)}

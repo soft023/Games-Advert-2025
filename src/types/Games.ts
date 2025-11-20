@@ -15,7 +15,7 @@ export interface PlatformFmt{
   name : string;
 }
 
-export interface GenreProps {
+export interface DataProps {
   count: number;
   results: Genrex[];
 }

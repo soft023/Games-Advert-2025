@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { GenreProps, Genrex } from "../types/Games";
+import { DataProps, Genrex } from "../types/Games";
 import apiClient, { CanceledError } from "../services/game-client-api";
 
 
@@ -13,7 +13,7 @@ const [isLoading, setIsLoading] = useState(false);
     const Controller = new AbortController();
     setIsLoading(true);
     apiClient
-      .get<GenreProps>("/genres", {
+      .get<DataProps>("/genres", {
         signal: Controller.signal,
       })
       .then((res) => {
@@ -28,7 +28,8 @@ const [isLoading, setIsLoading] = useState(false);
     return () => Controller.abort();
   }, [])
 
-  return {genres,errorMsg,isLoading}
+
+ return {genres,errorMsg,isLoading}
 
 }
 
