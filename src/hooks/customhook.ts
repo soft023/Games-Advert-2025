@@ -1,35 +1,32 @@
 import { useEffect, useState } from "react";
-import { DataProps } from "../types/Games";
 import apiClient, { CanceledError } from "../services/game-client-api";
+import { Genrex } from "../types/Games";
 
-
-const useCustomHook = (url:string)=>{
-
-const [data, setData] = useState<any[]>([]);
-const [errorMsg, setErrorMsg] = useState("");
-const [isLoading, setIsLoading] = useState(false);
+const useCustomHook = <T>(url: string, selectedGen?: Genrex | null) => {
+  const [data, setData] = useState<T[]>([]);
+  const [errorMsg, setErrorMsg] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
 
   useEffect(() => {
-    const Controller = new AbortController();
+    const controller = new AbortController();
     setIsLoading(true);
+
     apiClient
-      .get<DataProps>("/"+ url, {
-        signal: Controller.signal,
+      .get<{ results: T[] }>("/" + url, {
+        signal: controller.signal,
+        params: selectedGen ? { genres: selectedGen.id } : {},
       })
-      .then((res) => {
-        setData(res.data.results);
-        setIsLoading(false);
-      })
+      .then((res) => setData(res.data.results))
       .catch((err) => {
         if (err instanceof CanceledError) return;
         setErrorMsg(err.message);
-        setIsLoading(false);
-      });
-    return () => Controller.abort();
-  }, [])
+      })
+      .finally(() => setIsLoading(false));
 
-return {data,errorMsg,isLoading}
+    return () => controller.abort();
+  }, [url, selectedGen]); // ← include query if it can change
 
-}
+  return { data, errorMsg, isLoading };
+};
 
 export default useCustomHook;

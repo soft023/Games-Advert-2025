@@ -2,8 +2,12 @@ import { Grid, GridItem, Show, Spinner, Text } from "@chakra-ui/react";
 import NavBar from "./comp/NavBar";
 import GamesList from "./comp/GamesList";
 import GenreList from "./comp/GenreList";
+import { useState } from "react";
+import { Genrex } from "./types/Games";
 
 function App() {
+  const [selectedGenre, setSelectedGenre] = useState<Genrex | null>(null);
+
   return (
     <Grid
       templateAreas={{ base: `"nav" "main"`, lg: `"nav nav" "aside main"` }}
@@ -17,11 +21,13 @@ function App() {
       </GridItem>
       <Show above="lg">
         <GridItem area="aside" padding="15px">
-          <GenreList></GenreList>
+          <GenreList
+            onSelectedGen={(selectedGenre) => setSelectedGenre(selectedGenre)}
+          ></GenreList>
         </GridItem>
       </Show>
       <GridItem area="main">
-        <GamesList></GamesList>
+        <GamesList selectedGen={selectedGenre}></GamesList>
       </GridItem>
     </Grid>
   );

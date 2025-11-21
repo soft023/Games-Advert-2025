@@ -1,17 +1,25 @@
 import { List, Spinner } from "@chakra-ui/react";
-import useGenres from "../hooks/useGenres";
 import GenreCard from "./GenreCard";
 import useCustomHook from "../hooks/customhook";
+import { Genrex } from "../types/Games";
 
-const GenreList = () => {
+interface Props {
+  onSelectedGen: (genre: Genrex) => void;
+}
+
+const GenreList = ({ onSelectedGen }: Props) => {
   // const { genres, errorMsg, isLoading } = useGenres();
-  const { data, errorMsg, isLoading } = useCustomHook("genres");
+  const { data, errorMsg, isLoading } = useCustomHook<Genrex>("genres");
   return (
     <List>
       {isLoading && <Spinner />}
       {errorMsg && null}
-      {data.map((genx) => (
-        <GenreCard key={genx.id} eachGenre={genx} />
+      {data.map((gen) => (
+        <GenreCard
+          key={gen.id}
+          eachGenre={gen}
+          onSelected={(gen) => onSelectedGen(gen)}
+        />
       ))}
     </List>
   );
