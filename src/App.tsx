@@ -22,6 +22,7 @@ function App() {
       <Show above="lg">
         <GridItem area="aside" padding="15px">
           <GenreList
+            selectedGenre={selectedGenre}
             onSelectedGen={(selectedGenre) => setSelectedGenre(selectedGenre)}
           ></GenreList>
         </GridItem>

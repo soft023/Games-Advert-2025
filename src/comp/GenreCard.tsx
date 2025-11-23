@@ -13,9 +13,10 @@ import { Genrex } from "../types/Games";
 interface Props {
   eachGenre: Genrex;
   onSelected: (genre: Genrex) => void;
+  selectedGenre: Genrex | null;
 }
 
-const GenreCard = ({ eachGenre, onSelected }: Props) => {
+const GenreCard = ({ eachGenre, onSelected, selectedGenre }: Props) => {
   return (
     <ListItem paddingY={2}>
       <HStack>
@@ -25,8 +26,12 @@ const GenreCard = ({ eachGenre, onSelected }: Props) => {
           boxSize="35px"
         />
         <Button
-          fontSize="md"
+          fontSize={selectedGenre?.id === eachGenre.id ? "lg" : "md"}
+          fontWeight={
+            selectedGenre?.id === eachGenre.id ? "semibold" : "normal"
+          }
           variant="link"
+          overflow="hidden"
           onClick={() => onSelected(eachGenre)}
         >
           {eachGenre.name}

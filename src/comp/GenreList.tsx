@@ -5,9 +5,10 @@ import { Genrex } from "../types/Games";
 
 interface Props {
   onSelectedGen: (genre: Genrex) => void;
+  selectedGenre: Genrex | null;
 }
 
-const GenreList = ({ onSelectedGen }: Props) => {
+const GenreList = ({ onSelectedGen, selectedGenre }: Props) => {
   // const { genres, errorMsg, isLoading } = useGenres();
   const { data, errorMsg, isLoading } = useCustomHook<Genrex>("genres");
   return (
@@ -16,6 +17,7 @@ const GenreList = ({ onSelectedGen }: Props) => {
       {errorMsg && null}
       {data.map((gen) => (
         <GenreCard
+          selectedGenre={selectedGenre}
           key={gen.id}
           eachGenre={gen}
           onSelected={(gen) => onSelectedGen(gen)}
