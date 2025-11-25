@@ -1,20 +1,30 @@
 import { useEffect, useState } from "react";
 import apiClient, { CanceledError } from "../services/game-client-api";
-import { Genrex } from "../types/Games";
+import { Genrex, PlatformFmt } from "../types/Games";
 
-const useCustomHook = <T>(url: string, selectedGen?: Genrex | null) => {
+const useCustomHook = <T>(
+  url: string,
+  selectedGen?: Genrex | null,
+  selectedPlatform?: PlatformFmt | null,
+) => {
   const [data, setData] = useState<T[]>([]);
   const [errorMsg, setErrorMsg] = useState("");
   const [isLoading, setIsLoading] = useState(false);
 
   useEffect(() => {
-    const controller = new AbortController();
-    setIsLoading(true);
+    const controller = new AbortController(); // MUST BE FIRST
 
+    const params: any = {};
+    if (selectedGen) params.genres = selectedGen.id;
+    if (selectedPlatform) params.platforms = selectedPlatform.id;
+
+ 
+
+    setIsLoading(true);
     apiClient
       .get<{ results: T[] }>("/" + url, {
         signal: controller.signal,
-        params: selectedGen ? { genres: selectedGen.id } : {},
+        params: Object.keys(params).length ? params : undefined,
       })
       .then((res) => setData(res.data.results))
       .catch((err) => {
@@ -24,7 +34,7 @@ const useCustomHook = <T>(url: string, selectedGen?: Genrex | null) => {
       .finally(() => setIsLoading(false));
 
     return () => controller.abort();
-  }, [url, selectedGen]); // ← include query if it can change
+  }, [url, selectedGen, selectedPlatform]);
 
   return { data, errorMsg, isLoading };
 };

@@ -1,12 +1,18 @@
-import { Grid, GridItem, Show, Spinner, Text } from "@chakra-ui/react";
+import { Grid, GridItem, Show } from "@chakra-ui/react";
 import NavBar from "./comp/NavBar";
 import GamesList from "./comp/GamesList";
 import GenreList from "./comp/GenreList";
-import { useState } from "react";
-import { Genrex } from "./types/Games";
+import { useEffect, useState } from "react";
+import { Genrex, PlatformFmt } from "./types/Games";
+import PlatformList from "./comp/PlatformList";
 
 function App() {
   const [selectedGenre, setSelectedGenre] = useState<Genrex | null>(null);
+  const [selectedPlatform, setSelectedPlatform] = useState<PlatformFmt | null>(
+    null
+  );
+
+  console.log("SELECTED PLATFORM =>", selectedPlatform);
 
   return (
     <Grid
@@ -23,12 +29,23 @@ function App() {
         <GridItem area="aside" padding="15px">
           <GenreList
             selectedGenre={selectedGenre}
-            onSelectedGen={(selectedGenre) => setSelectedGenre(selectedGenre)}
+            onSelectedGen={(selectedGenre) => {
+              setSelectedGenre(selectedGenre);
+            }}
           ></GenreList>
         </GridItem>
       </Show>
-      <GridItem area="main">
-        <GamesList selectedGen={selectedGenre}></GamesList>
+      <GridItem area="main" margin="10px">
+        <PlatformList
+          onPlatformSelect={(selectedPlatform) => {
+            setSelectedPlatform(selectedPlatform);
+            // console.log(selectedPlatform);
+          }}
+        />
+        <GamesList
+          selectedGen={selectedGenre}
+          selectedPlatform={selectedPlatform}
+        ></GamesList>
       </GridItem>
     </Grid>
   );

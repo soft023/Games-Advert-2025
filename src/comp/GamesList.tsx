@@ -1,18 +1,20 @@
-import { SimpleGrid, Text, HStack } from "@chakra-ui/react";
+import useCustomHook from "../hooks/customhook";
+import { SimpleGrid } from "@chakra-ui/react";
 import GamesCard from "./GamesCard";
 import GamesCardSkeleton from "./GamesCardSkeleton";
 import GameCardTemplate from "./GameCardTemplate";
-import useCustomHook from "../hooks/customhook";
-import { Gamex, Genrex } from "../types/Games";
+import { Gamex, Genrex, PlatformFmt } from "../types/Games";
 
 interface Props {
   selectedGen?: Genrex | null;
+  selectedPlatform?: PlatformFmt | null;
 }
 
-const GamesList = ({ selectedGen }: Props) => {
+const GamesList = ({ selectedGen, selectedPlatform }: Props) => {
   const { errorMsg, data, isLoading } = useCustomHook<Gamex>(
     "games",
-    selectedGen
+    selectedGen,
+    selectedPlatform
   );
   const skeleton = [1, 2, 3, 4, 5, 6, 7, 8];
 
