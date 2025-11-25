@@ -39,8 +39,8 @@ function App() {
         <PlatformList
           onPlatformSelect={(selectedPlatform) => {
             setSelectedPlatform(selectedPlatform);
-            // console.log(selectedPlatform);
           }}
+          selectedPlat={selectedPlatform?.name}
         />
         <GamesList
           selectedGen={selectedGenre}

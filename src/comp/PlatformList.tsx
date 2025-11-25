@@ -6,10 +6,10 @@ import { useState } from "react";
 
 interface Props {
   onPlatformSelect: (plat: PlatformFmt) => void;
+  selectedPlat?: string;
 }
 
-const PlatformList = ({ onPlatformSelect }: Props) => {
-  const [btname, setBtname] = useState("Platforms");
+const PlatformList = ({ onPlatformSelect, selectedPlat }: Props) => {
   const { data, errorMsg } = useCustomHook<PlatformFmt>(
     "platforms/lists/parents"
   );
@@ -18,7 +18,7 @@ const PlatformList = ({ onPlatformSelect }: Props) => {
   return (
     <Menu>
       <MenuButton as={Button} marginY="10px" rightIcon={<BsChevronDown />}>
-        {btname}
+        {selectedPlat ? selectedPlat : "Platforms"}
       </MenuButton>
       <MenuList>
         {data.map((platx) => (
@@ -26,7 +26,6 @@ const PlatformList = ({ onPlatformSelect }: Props) => {
             key={platx.id}
             onClick={() => {
               onPlatformSelect(platx);
-              setBtname(platx.name);
             }}
           >
             {platx.name}
