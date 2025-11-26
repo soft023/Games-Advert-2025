@@ -1,4 +1,4 @@
-import { Grid, GridItem, Show } from "@chakra-ui/react";
+import { Grid, GridItem, Heading, Show, Text } from "@chakra-ui/react";
 import NavBar from "./comp/NavBar";
 import GamesList from "./comp/GamesList";
 import GenreList from "./comp/GenreList";
@@ -10,6 +10,7 @@ import SortSelector from "./comp/SortSelector";
 function App() {
   const [selectedSort, setSelectedSort] = useState<SortProps | null>(null);
   const [selectedGenre, setSelectedGenre] = useState<Genrex | null>(null);
+  const [searchText, setSearchText] = useState<string | null>("");
   const [selectedPlatform, setSelectedPlatform] = useState<PlatformFmt | null>(
     null
   );
@@ -23,7 +24,7 @@ function App() {
       }}
     >
       <GridItem area="nav">
-        <NavBar></NavBar>
+        <NavBar onSearch={(searchText) => setSearchText(searchText)}></NavBar>
       </GridItem>
       <Show above="lg">
         <GridItem area="aside" padding="15px">
@@ -36,6 +37,11 @@ function App() {
         </GridItem>
       </Show>
       <GridItem area="main" margin="10px">
+        <Heading fontSize="5xl">
+          {[selectedGenre?.name, selectedPlatform?.name, searchText]
+            .filter(Boolean) // remove null, undefined, or empty strings
+            .join(" ")}{" "}
+        </Heading>
         <PlatformList
           onPlatformSelect={(selectedPlatform) => {
             setSelectedPlatform(selectedPlatform);
@@ -53,6 +59,7 @@ function App() {
         <GamesList
           selectedGen={selectedGenre}
           selectedSort={selectedSort}
+          searchText={searchText}
           selectedPlatform={selectedPlatform}
         ></GamesList>
       </GridItem>

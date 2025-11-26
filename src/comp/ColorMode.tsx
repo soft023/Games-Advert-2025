@@ -6,7 +6,7 @@ const ColorMode = () => {
   return (
     <HStack>
       <Switch colorScheme="red" onChange={toggleColorMode} size="lg"></Switch>
-      <Text fontWeight="600">
+      <Text fontWeight="600" whiteSpace="nowrap">
         {colorMode === "dark" ? "Dark Mode" : "Light Mode"}
       </Text>
     </HStack>

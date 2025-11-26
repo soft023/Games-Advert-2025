@@ -9,7 +9,8 @@ const useCustomHook = <T>(
   url: string,
   selectedGen?: Genrex | null,
   selectedPlatform?: PlatformFmt | null,
-  selectedSort?: SortProps | null
+  selectedSort?: SortProps | null,
+  searchText?: string | null
 
 ) => {
   const [data, setData] = useState<T[]>([]);
@@ -23,6 +24,7 @@ const useCustomHook = <T>(
     if (selectedGen) params.genres = selectedGen.id;
     if (selectedPlatform) params.platforms = selectedPlatform.id;
     if (selectedSort) params.ordering = selectedSort.value;
+    if (searchText) params.search = searchText;
 
  
 
@@ -40,7 +42,7 @@ const useCustomHook = <T>(
       .finally(() => setIsLoading(false));
 
     return () => controller.abort();
-  }, [url, selectedGen, selectedPlatform,selectedSort]);
+  }, [url, selectedGen, selectedPlatform,selectedSort,searchText]);
 
   return { data, errorMsg, isLoading };
 };

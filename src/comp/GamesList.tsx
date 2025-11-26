@@ -9,14 +9,21 @@ interface Props {
   selectedGen?: Genrex | null;
   selectedPlatform?: PlatformFmt | null;
   selectedSort?: SortProps | null;
+  searchText?: string | null;
 }
 
-const GamesList = ({ selectedGen, selectedPlatform, selectedSort }: Props) => {
+const GamesList = ({
+  selectedGen,
+  selectedPlatform,
+  selectedSort,
+  searchText,
+}: Props) => {
   const { errorMsg, data, isLoading } = useCustomHook<Gamex>(
     "games",
     selectedGen,
     selectedPlatform,
-    selectedSort
+    selectedSort,
+    searchText
   );
   const skeleton = [1, 2, 3, 4, 5, 6, 7, 8];
 
