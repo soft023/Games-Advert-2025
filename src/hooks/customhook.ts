@@ -1,11 +1,16 @@
 import { useEffect, useState } from "react";
 import apiClient, { CanceledError } from "../services/game-client-api";
-import { Genrex, PlatformFmt } from "../types/Games";
+import { Genrex, PlatformFmt, SortProps } from "../types/Games";
+
+
+
 
 const useCustomHook = <T>(
   url: string,
   selectedGen?: Genrex | null,
   selectedPlatform?: PlatformFmt | null,
+  selectedSort?: SortProps | null
+
 ) => {
   const [data, setData] = useState<T[]>([]);
   const [errorMsg, setErrorMsg] = useState("");
@@ -17,6 +22,7 @@ const useCustomHook = <T>(
     const params: any = {};
     if (selectedGen) params.genres = selectedGen.id;
     if (selectedPlatform) params.platforms = selectedPlatform.id;
+    if (selectedSort) params.ordering = selectedSort.value;
 
  
 
@@ -34,7 +40,7 @@ const useCustomHook = <T>(
       .finally(() => setIsLoading(false));
 
     return () => controller.abort();
-  }, [url, selectedGen, selectedPlatform]);
+  }, [url, selectedGen, selectedPlatform,selectedSort]);
 
   return { data, errorMsg, isLoading };
 };

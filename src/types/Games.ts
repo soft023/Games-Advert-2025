@@ -25,3 +25,8 @@ export interface Genrex{
   name: string;
   image_background : string;
 }
+
+export interface SortProps {
+  value: string;
+  label: string;
+}

@@ -2,17 +2,17 @@ import { Grid, GridItem, Show } from "@chakra-ui/react";
 import NavBar from "./comp/NavBar";
 import GamesList from "./comp/GamesList";
 import GenreList from "./comp/GenreList";
-import { useEffect, useState } from "react";
-import { Genrex, PlatformFmt } from "./types/Games";
+import { useState } from "react";
+import { Genrex, PlatformFmt, SortProps } from "./types/Games";
 import PlatformList from "./comp/PlatformList";
+import SortSelector from "./comp/SortSelector";
 
 function App() {
+  const [selectedSort, setSelectedSort] = useState<SortProps | null>(null);
   const [selectedGenre, setSelectedGenre] = useState<Genrex | null>(null);
   const [selectedPlatform, setSelectedPlatform] = useState<PlatformFmt | null>(
     null
   );
-
-  console.log("SELECTED PLATFORM =>", selectedPlatform);
 
   return (
     <Grid
@@ -42,8 +42,17 @@ function App() {
           }}
           selectedPlat={selectedPlatform?.name}
         />
+
+        <SortSelector
+          selectedSort={selectedSort}
+          onSortSelected={(selectedSort) => {
+            setSelectedSort(selectedSort);
+          }}
+        />
+
         <GamesList
           selectedGen={selectedGenre}
+          selectedSort={selectedSort}
           selectedPlatform={selectedPlatform}
         ></GamesList>
       </GridItem>
