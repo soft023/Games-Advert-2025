@@ -38,7 +38,8 @@ function App() {
       </Show>
       <GridItem area="main" margin="10px">
         <Heading fontSize="5xl">
-          {[selectedGenre?.name, selectedPlatform?.name, searchText]
+          Games List -
+          {[selectedGenre?.name, selectedPlatform?.name]
             .filter(Boolean) // remove null, undefined, or empty strings
             .join(" ")}{" "}
         </Heading>
