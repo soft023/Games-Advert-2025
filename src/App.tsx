@@ -1,4 +1,4 @@
-import { Grid, GridItem, Heading, Show, Text } from "@chakra-ui/react";
+import { Box, Grid, GridItem, Heading, Show, Text } from "@chakra-ui/react";
 import NavBar from "./comp/NavBar";
 import GamesList from "./comp/GamesList";
 import GenreList from "./comp/GenreList";
@@ -38,10 +38,13 @@ function App() {
       </Show>
       <GridItem area="main" margin="10px">
         <Heading fontSize="5xl">
-          Games List -
-          {[selectedGenre?.name, selectedPlatform?.name]
+          Games List
+          {[
+            selectedGenre ? " : " + selectedGenre.name : null,
+            selectedPlatform?.name,
+          ]
             .filter(Boolean) // remove null, undefined, or empty strings
-            .join(" ")}{" "}
+            .join(", ")}{" "}
         </Heading>
         <PlatformList
           onPlatformSelect={(selectedPlatform) => {

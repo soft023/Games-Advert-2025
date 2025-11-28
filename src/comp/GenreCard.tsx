@@ -23,7 +23,8 @@ const GenreCard = ({ eachGenre, onSelected, selectedGenre }: Props) => {
         <Image
           src={imageCropper(eachGenre.image_background)}
           borderRadius={7}
-          boxSize="35px"
+          boxSize="32px"
+          objectFit="cover"
         />
         <Button
           fontSize={selectedGenre?.id === eachGenre.id ? "lg" : "md"}
@@ -31,7 +32,8 @@ const GenreCard = ({ eachGenre, onSelected, selectedGenre }: Props) => {
             selectedGenre?.id === eachGenre.id ? "semibold" : "normal"
           }
           variant="link"
-          overflow="hidden"
+          whiteSpace="normal"
+          textAlign="left"
           onClick={() => onSelected(eachGenre)}
         >
           {eachGenre.name}
