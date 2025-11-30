@@ -1,4 +1,4 @@
-import { Box, Grid, GridItem, Heading, Show, Text } from "@chakra-ui/react";
+import { Grid, GridItem, Heading, Show, Text } from "@chakra-ui/react";
 import NavBar from "./comp/NavBar";
 import GamesList from "./comp/GamesList";
 import GenreList from "./comp/GenreList";

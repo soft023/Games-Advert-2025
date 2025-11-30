@@ -1,43 +1,56 @@
-"use client"
+"use client";
 
 import {
-  Toaster as ChakraToaster,
+  useToast,
   Portal,
   Spinner,
   Stack,
-  Toast,
-  createToaster,
-} from "@chakra-ui/react"
-
-export const toaster = createToaster({
-  placement: "bottom-end",
-  pauseOnPageIdle: true,
-})
+  Box,
+  Button,
+} from "@chakra-ui/react";
+import * as React from "react";
 
 export const Toaster = () => {
+  const toast = useToast();
+
+  // Example: show a toast on mount
+  React.useEffect(() => {
+    toast({
+      position: "bottom-right",
+      duration: 5000,
+      isClosable: true,
+      render: (props) => (
+        <Box
+          p={4}
+          bg="white"
+          border="1px solid"
+          borderColor="gray.200"
+          borderRadius="md"
+          boxShadow="md"
+          display="flex"
+          alignItems="center"
+          minWidth="250px"
+        >
+          {props.status === "loading" && <Spinner size="sm" mr={2} />}
+          <Stack flex="1" spacing={0}>
+            {props.title && <Box fontWeight="bold">{props.title}</Box>}
+            {props.description && <Box>{props.description}</Box>}
+          </Stack>
+          {props.isClosable && (
+            <Button size="sm" ml={2} onClick={props.onClose}>
+              Close
+            </Button>
+          )}
+        </Box>
+      ),
+    });
+  }, [toast]);
+
   return (
     <Portal>
-      <ChakraToaster toaster={toaster} insetInline={{ mdDown: "4" }}>
-        {(toast) => (
-          <Toast.Root width={{ md: "sm" }}>
-            {toast.type === "loading" ? (
-              <Spinner size="sm" color="blue.solid" />
-            ) : (
-              <Toast.Indicator />
-            )}
-            <Stack gap="1" flex="1" maxWidth="100%">
-              {toast.title && <Toast.Title>{toast.title}</Toast.Title>}
-              {toast.description && (
-                <Toast.Description>{toast.description}</Toast.Description>
-              )}
-            </Stack>
-            {toast.action && (
-              <Toast.ActionTrigger>{toast.action.label}</Toast.ActionTrigger>
-            )}
-            {toast.closable && <Toast.CloseTrigger />}
-          </Toast.Root>
-        )}
-      </ChakraToaster>
+      <Box p={4} bg="blue.100" borderRadius="md">
+        I am rendered in a portal
+      </Box>
     </Portal>
-  )
-}
+  );
+};
